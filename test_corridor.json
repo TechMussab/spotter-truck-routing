@@ -1,0 +1,7 @@
+{
+  "origin": "Denver, CO",
+  "destination": "Kansas City, MO",
+  "departure_datetime": "2026-11-29T12:00:00Z",
+  "load_weight_lbs": 35000,
+  "sample_interval_miles": 50
+}
