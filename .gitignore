@@ -71,3 +71,12 @@ coverage.xml
 
 # Reference material, not part of the submission
 dont-push/
+
+# backend/ and frontend/ are their own git repositories (see README)
+backend/
+frontend/
+
+# Scratch API output
+response.json
+test_corridor.json
+test_request.json

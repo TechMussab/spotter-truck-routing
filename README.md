@@ -11,6 +11,7 @@ A full-stack web application that helps truck dispatchers plan routes with real-
 
 ## 📋 Table of Contents
 
+- [Live Demo & Repositories](#live-demo--repositories)
 - [Architecture Overview](#architecture-overview)
 - [Tech Stack](#tech-stack)
 - [Risk & Load Weight Rules](#risk--load-weight-rules)
@@ -18,8 +19,25 @@ A full-stack web application that helps truck dispatchers plan routes with real-
 - [Local Setup Instructions](#local-setup-instructions)
 - [Running Automated Tests](#running-automated-tests)
 - [API Reference](#api-reference)
-- [Live Demo](#live-demo)
 - [Architecture Trade-offs](#architecture-trade-offs)
+
+> Full technical detail (algorithms, performance, limitations, requirement coverage) is in [DOCUMENTATION.md](DOCUMENTATION.md).
+
+---
+
+## 🌐 Live Demo & Repositories
+
+The app is split into two repositories so each one deploys on its own. This repository holds the project-level documentation.
+
+| Item | Link |
+|------|------|
+| **Hosted app (frontend)** | https://spotter-frontend-sigma.vercel.app |
+| **Hosted API (backend)** | https://spotter-backend-ten.vercel.app/api/ |
+| **API health check** | https://spotter-backend-ten.vercel.app/api/health/ |
+| **Frontend repository** | https://github.com/TechMussab/spotter-frontend |
+| **Backend repository** | https://github.com/TechMussab/spotter-backend |
+
+> The backend runs on a free serverless plan, so the first request after a quiet period can be slow. Open the app once and wait for the green "API Connected" badge before trying a trip.
 
 ---
 
@@ -150,14 +168,18 @@ Routes are ranked using a 5-level tie-breaker hierarchy (lower is better):
 - Node.js 18+
 - npm or yarn
 
+### Get the code
+
+The backend and frontend live in separate repositories. Clone both side by side:
+
+```bash
+git clone https://github.com/TechMussab/spotter-backend.git backend
+git clone https://github.com/TechMussab/spotter-frontend.git frontend
+```
+
 ### Backend Setup
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd spotter
-
-# Navigate to backend
 cd backend
 
 # Create virtual environment
@@ -182,13 +204,12 @@ Backend runs at: **http://localhost:8000**
 ### Frontend Setup
 
 ```bash
-# Navigate to frontend (from project root)
 cd frontend
 
 # Install dependencies
 npm install
 
-# Copy environment file
+# Copy environment file, then set VITE_API_BASE_URL=http://localhost:8000/api
 cp .env.example .env
 
 # Start development server
@@ -230,7 +251,7 @@ coverage run manage.py test routing.tests
 coverage report
 ```
 
-**Test Coverage** (46 tests):
+**Test Coverage** (47 tests):
 - Risk threshold boundary tests (wind, rain, snow)
 - Load weight rule tests (all 3 rules with boundary values)
 - Route scoring and mileage aggregation
@@ -273,7 +294,7 @@ Content-Type: application/json
 {
   "origin": "Denver, CO",
   "destination": "Kansas City, MO",
-  "departure_datetime": "2024-01-15T08:00:00",
+  "departure_datetime": "2026-12-01T08:00:00Z",
   "load_weight_lbs": 45000,
   "sample_interval_miles": 25
 }
@@ -288,7 +309,7 @@ Content-Type: application/json
 | load_weight_lbs | integer | Yes | Load weight (0–80,000) |
 | sample_interval_miles | 10\|25\|50 | Yes | Checkpoint spacing |
 
-**Response:** See [API Response Schema](docs/api-schema.md) for full structure.
+**Response:** routes (with checkpoints, weather, risk, score and ranking), the recommended route, a 49-hour heatmap grid, and warnings. See the [API reference](DOCUMENTATION.md#6-api-reference) for the full structure.
 
 ### Error Responses
 
@@ -298,16 +319,6 @@ Content-Type: application/json
 | 400 | geocoding_error | Location not found |
 | 422 | routing_error | Cannot generate routes |
 | 502 | service_unavailable | External API temporarily down |
-
----
-
-## 🌐 Live Demo
-
-| Component | URL |
-|-----------|-----|
-| Frontend | `[YOUR_FRONTEND_URL]` |
-| Backend API | `[YOUR_BACKEND_URL]/api/` |
-| Health Check | `[YOUR_BACKEND_URL]/api/health/` |
 
 ---
 
@@ -342,20 +353,4 @@ For production deployment at scale:
 
 ---
 
-## 📄 License
-
-MIT License - See [LICENSE](LICENSE) for details.
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-Built with ☕ for the Spotter Full-Stack Assessment
+Built for the Spotter Full-Stack Assessment.
